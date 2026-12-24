@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>暖屿烘焙 · WARM ISLE 交互预览</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" />
+<style>
+:root{
+  --cream:#FAF4EA; --card:#FFFFFF; --brand:#A9663A; --brand-dark:#8B4F28;
+  --ink:#4A2F1E; --ink-2:#7A5B44; --soft:#F3D9B8; --line:rgba(169,102,58,.14);
+  --shadow:0 8px 24px rgba(169,102,58,.08);
+  --shadow-lg:0 16px 40px rgba(169,102,58,.12);
+  --r-card:20px; --r-sm:12px; --max:1200px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p{margin:0;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+img{max-width:100%;display:block;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+/* ===== 顶部导航（sticky） ===== */
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,244,234,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.nav-in{max-width:var(--max);margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;gap:24px;}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.logo-mark{width:30px;height:30px;display:grid;place-items:center;background:var(--soft);border-radius:10px;}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15;}
+.logo-txt b{font-size:15px;letter-spacing:.5px;}
+.logo-txt i{font-style:normal;font-size:9px;letter-spacing:1.6px;color:var(--ink-2);}
+.menu{display:flex;align-items:center;gap:4px;margin-left:8px;}
+.menu a{padding:8px 12px;border-radius:999px;font-size:13.5px;color:var(--ink-2);transition:.2s;white-space:nowrap;}
+.menu a:hover{background:#fff;color:var(--brand);}
+.menu a.on{background:#fff;color:var(--brand);font-weight:700;box-shadow:var(--shadow);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-weight:600;transition:.2s;white-space:nowrap;}
+.btn-primary{background:var(--brand);color:#FFF8EF;padding:11px 22px;font-size:13.5px;box-shadow:0 6px 16px rgba(169,102,58,.22);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);}
+.btn-primary:disabled{background:#D9C4B2;box-shadow:none;cursor:not-allowed;transform:none;}
+.btn-ghost{background:transparent;border:1.5px solid var(--brand);color:var(--brand);padding:10px 20px;font-size:13.5px;}
+.btn-ghost:hover{background:#fff;}
+.btn-sm{padding:8px 14px;font-size:12.5px;}
+.cart-btn{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);}
+.cart-btn:hover{background:#FFF9F1;}
+.badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--brand);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;}
+.badge.hide{display:none;}
+.burger{display:none;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:var(--shadow);place-items:center;}
+
+/* ===== 通用区块 ===== */
+.view{display:none;animation:fade .32s ease both;}
+.view.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec{padding-block:56px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:1.4px;color:var(--brand);font-weight:700;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px;}
+.h1{font-size:34px;line-height:1.35;font-weight:900;letter-spacing:-.5px;}
+.h2{font-size:26px;line-height:1.4;font-weight:900;letter-spacing:-.3px;}
+.h3{font-size:17px;font-weight:700;}
+.muted{color:var(--ink-2);}
+.center{text-align:center;}
+.card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid rgba(169,102,58,.06);}
+
+/* ===== 首页 Hero ===== */
+.hero{padding-block:44px 20px;}
+.hero-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:48px;align-items:center;}
+.hero-copy h1{font-size:40px;line-height:1.42;font-weight:900;letter-spacing:-1px;margin-top:18px;}
+.hero-copy h1 em{font-style:normal;color:var(--brand);position:relative;}
+.hero-copy h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;background:var(--soft);border-radius:5px;z-index:-1;opacity:.85;}
+.hero-sub{margin-top:18px;font-size:14.5px;color:var(--ink-2);max-width:400px;}
+.hero-btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;}
+.hero-visual{position:relative;}
+.hero-img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:1/1;background:#FBF1E3;}
+.hero-img img{width:100%;height:100%;object-fit:cover;}
+.float-card{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;}
+.float-a{left:-18px;bottom:64px;}
+.float-b{right:-10px;top:36px;}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#5FA06B;box-shadow:0 0 0 4px rgba(95,160,107,.16);animation:pulse 2s infinite;}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(95,160,107,0)}}
+
+/* 数据条 */
+.strip{margin-top:40px;display:grid;grid-template-columns:1.4fr repeat(3,auto);gap:20px;align-items:center;background:#fff;border-radius:var(--r-card);padding:22px 28px;box-shadow:var(--shadow);}
+.strip p{font-size:13px;color:var(--ink-2);}
+.strip-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;}
+.strip-ic{width:34px;height:34px;border-radius:11px;background:var(--cream);display:grid;place-items:center;flex-shrink:0;}
+
+/* 商品卡 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.p-card{background:#fff;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(169,102,58,.06);display:flex;flex-direction:column;transition:.28s;}
+.p-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.p-thumb{position:relative;aspect-ratio:1/1;background:#F7E8D2;overflow:hidden;}
+.p-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.p-card:hover .p-thumb img{transform:scale(1.05);}
+.p-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--brand);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.4px;}
+.p-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.p-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.p-name b{font-size:15.5px;}
+.price{color:var(--brand);font-weight:900;font-size:15px;letter-spacing:-.3px;}
+.p-desc{font-size:12.5px;color:var(--ink-2);line-height:1.6;min-height:40px;}
+.p-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.p-meta{font-size:11px;color:#A08B76;}
+.add{background:var(--cream);color:var(--brand);font-weight:700;font-size:12px;padding:7px 13px;border-radius:999px;transition:.2s;}
+.add:hover{background:var(--brand);color:#fff;}
+.soldout .p-thumb::after{content:"今日售罄";position:absolute;inset:0;background:rgba(74,47,30,.5);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:1px;}
+.soldout .add{background:#EFE7DD;color:#B3A396;cursor:not-allowed;}
+
+/* 会员引导 */
+.member-cta{background:linear-gradient(120deg,#F3D9B8,#F8EBD8 60%,#FBF3E7);border-radius:28px;padding:38px 40px;display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;box-shadow:var(--shadow);}
+.paw-deco{position:absolute;opacity:.1;}
+
+/* 页脚 */
+.footer{margin-top:60px;background:#fff;border-top:1px solid var(--line);padding:44px 0 26px;}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;}
+.foot-grid h4{font-size:12.5px;letter-spacing:1px;color:var(--brand);margin-bottom:10px;}
+.foot-grid p,.foot-grid a{font-size:12.5px;color:var(--ink-2);display:block;line-height:2;}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:#A08B76;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+/* ===== 产品页 ===== */
+.page-head{padding-block:38px 22px;}
+.page-head .h2{margin-bottom:8px;}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:22px 0 18px;}
+.chip{padding:8px 16px;border-radius:999px;background:#fff;font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);transition:.2s;}
+.chip:hover{color:var(--brand);}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700;box-shadow:0 6px 14px rgba(169,102,58,.2);}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.count{font-size:12.5px;color:var(--ink-2);}
+.sort{display:flex;gap:6px;background:#fff;padding:4px;border-radius:999px;box-shadow:var(--shadow);}
+.sort button{padding:6px 13px;border-radius:999px;font-size:12px;color:var(--ink-2);}
+.sort button.on{background:var(--cream);color:var(--brand);font-weight:700;}
+.empty{padding:70px 20px;text-align:center;color:var(--ink-2);}
+.empty svg{opacity:.35;margin:0 auto 14px;}
+
+/* ===== 详情页 ===== */
+.detail{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;padding:32px 0 10px;align-items:start;}
+.detail-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);background:#F7E8D2;aspect-ratio:1/1;}
+.detail-img img{width:100%;height:100%;object-fit:cover;}
+.detail h1{font-size:28px;font-weight:900;margin-bottom:8px;}
+.detail .price{font-size:26px;margin:10px 0 4px;}
+.specs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap;}
+.spec{padding:9px 15px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;transition:.2s;}
+.spec.on{border-color:var(--brand);background:#FFF6EC;color:var(--brand);font-weight:700;}
+.qty{display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;}
+.qty button{width:38px;height:40px;font-size:16px;color:var(--brand);}
+.qty span{min-width:34px;text-align:center;font-weight:700;}
+.ing{background:#fff;border-radius:16px;padding:16px 18px;margin-top:20px;box-shadow:var(--shadow);font-size:12.5px;color:var(--ink-2);}
+.ing b{color:var(--ink);}
+
+/* ===== 预约页 ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:12.5px;font-weight:700;color:var(--ink);}
+.field .hint{font-size:11px;color:#A08B76;font-weight:400;}
+input,select,textarea{font-family:inherit;font-size:13.5px;color:var(--ink);background:#FDFAF5;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:.2s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(169,102,58,.08);}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.slot{border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;background:#fff;transition:.2s;}
+.slot b{display:block;font-size:14px;}
+.slot i{font-style:normal;font-size:11px;color:var(--ink-2);}
+.slot.on{border-color:var(--brand);background:#FFF6EC;}
+.slot.on b{color:var(--brand);}
+.slot.off{background:#F4EEE6;color:#B3A396;cursor:not-allowed;}
+.slot.off b,.slot.off i{color:#B3A396;}
+
+/* ===== 会员页 ===== */
+.member-card{background:linear-gradient(130deg,#A9663A,#8B4F28 70%);border-radius:26px;padding:26px 28px;color:#FFF6EC;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(139,79,40,.28);}
+.member-card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(243,217,184,.14);right:-70px;top:-90px;}
+.member-card .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;z-index:1;}
+.points-big{font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
+.progress{height:7px;border-radius:999px;background:rgba(255,246,236,.22);margin-top:16px;overflow:hidden;position:relative;z-index:1;}
+.progress i{display:block;height:100%;border-radius:999px;background:#F3D9B8;}
+.redeem{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;}
+.redeem .thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#F7E8D2;}
+.redeem .thumb img{width:100%;height:100%;object-fit:cover;}
+.ledger-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13px;}
+.ledger-row:last-child{border-bottom:none;}
+.plus{color:#5FA06B;font-weight:800;}
+.minus{color:#C0704A;font-weight:800;}
+
+/* ===== 门店 ===== */
+.store-hero{border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:16/7;background:#F7E8D2;}
+.store-hero img{width:100%;height:100%;object-fit:cover;}
+.info-list{background:#fff;border-radius:var(--r-card);padding:6px 20px;box-shadow:var(--shadow);}
+.info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);font-size:13px;}
+.info-row:last-child{border-bottom:none;}
+.info-row b{min-width:52px;color:var(--brand);font-size:12.5px;}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.wall div{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#F7E8D2;}
+.wall img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.wall div:hover img{transform:scale(1.06);}
+
+/* ===== 后台 ===== */
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px;}
+.tbl{width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border-collapse:collapse;font-size:12.5px;}
+.tbl th{background:#FBF3E7;color:var(--brand);text-align:left;padding:12px 14px;font-size:11.5px;letter-spacing:.5px;white-space:nowrap;}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);white-space:nowrap;}
+.tbl tr:hover td{background:#FFFCF7;}
+.st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+.st-ok{background:#E8F3E9;color:#4E8A58;}
+.st-wait{background:#FCF0DC;color:#B4813A;}
+.st-off{background:#F0EAE3;color:#8E7A66;}
+
+/* ===== 购物车抽屉 ===== */
+.mask{position:fixed;inset:0;background:rgba(74,47,30,.34);opacity:0;pointer-events:none;transition:.28s;z-index:80;backdrop-filter:blur(2px);}
+.mask.on{opacity:1;pointer-events:auto;}
+.drawer{position:fixed;top:0;right:0;height:100%;width:390px;max-width:92vw;background:var(--cream);z-index:90;transform:translateX(102%);transition:transform .34s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(74,47,30,.14);}
+.drawer.on{transform:none;}
+.drawer-head{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px;}
+.ci{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px;box-shadow:var(--shadow);}
+.ci img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex-shrink:0;}
+.ci .info{flex:1;min-width:0;}
+.ci b{font-size:13px;}
+.ci .p{color:var(--brand);font-weight:800;font-size:13px;}
+.ci .ops{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.mini-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#FDFAF5;}
+.mini-qty button{width:26px;height:26px;color:var(--brand);font-size:14px;}
+.mini-qty span{min-width:20px;text-align:center;font-size:12px;font-weight:700;}
+.del{font-size:11.5px;color:#B3A396;}
+.drawer-foot{padding:16px 20px 20px;border-top:1px solid var(--line);background:#fff;}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
+.sum b{font-size:22px;color:var(--brand);font-weight:900;}
+.ship{font-size:11.5px;color:#5FA06B;margin-bottom:10px;}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);background:rgba(74,47,30,.94);color:#FFF6EC;padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.18);}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:32px;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .detail{grid-template-columns:1fr;gap:26px;}
+  .strip{grid-template-columns:1fr 1fr;gap:16px;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .member-cta{grid-template-columns:1fr;padding:28px;}
+  .booking-layout,.member-layout,.store-layout{grid-template-columns:1fr !important;}
+  .menu{display:none;}
+  .menu.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:10px 14px 16px;border-bottom:1px solid var(--line);gap:2px;}
+  .burger{display:grid;}
+}
+@media(max-width:640px){
+  .hero-copy h1{font-size:29px;}
+  .h2{font-size:22px;}
+  .grid-3,.grid-4{grid-template-columns:1fr;}
+  .slots{grid-template-columns:repeat(2,1fr);}
+  .form-grid{grid-template-columns:1fr;}
+  .wall{grid-template-columns:1fr 1fr;}
+  .strip{grid-template-columns:1fr;}
+  .nav-in{gap:10px;padding:0 14px;}
+  .btn-primary{padding:9px 15px;font-size:12.5px;}
+  .hero-img{aspect-ratio:4/3.2;}
+  .float-a{left:8px;bottom:-12px;}
+  .float-b{right:4px;top:-8px;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#home">
+      <span class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4.1" fill="#A9663A"/><path d="M2.6 15.6c3-2.5 6.1-2.5 9.4 0s6.4 2.5 9.4 0" stroke="#A9663A" stroke-width="2" stroke-linecap="round"/><path d="M2.6 20c3-2.5 6.1-2.5 9.4 0s6.4 2.5 9.4 0" stroke="#A9663A" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg>
+      </span>
+      <span class="logo-txt"><b>暖屿烘焙</b><i>WARM ISLE</i></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home" data-nav="home">首页</a>
+      <a href="#products" data-nav="products">产品展示</a>
+      <a href="#booking" data-nav="booking">烘焙预约</a>
+      <a href="#member" data-nav="member">暖屿值</a>
+      <a href="#store" data-nav="store">门店介绍</a>
+      <a href="#admin" data-nav="admin">后台</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()" aria-label="点心篮">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4A2F1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        <span class="badge hide" id="cartBadge">0</span>
+      </button>
+      <a class="btn btn-primary" href="#booking"><span>预约烘焙</span></a>
+      <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A2F1E" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 视图：首页 ===== -->
+<main id="view-home" class="view on">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot-live"></span>每日现烤 · 手作温度</span>
+        <h1>把今天，<br />烤成一块<em>软乎乎的甜</em></h1>
+        <p class="hero-sub">小猫掌心的曲奇、小狗守着的吐司炉，还有一杯刚好温热的牛奶。挑一只合眼缘的，配一杯热牛奶，就是很完整的下午。</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#products"><span>看看今日出炉</span></a>
+          <a class="btn btn-ghost" href="#booking"><span>预约烘焙课</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img"><img src="assets/illo.jpg" alt="小猫捧曲奇、小狗守着烤箱" /></div>
+        <div class="float-card float-a"><span class="dot-live"></span><span>今日 08:00 出炉，可领还剩 6 只</span></div>
+        <div class="float-card float-b"><span style="width:22px;height:22px;border-radius:7px;background:#F3D9B8;display:grid;place-items:center;font-size:11px;">No.1</span><span>猫爪曲奇 · 本周人气</span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <p>低糖配方 · 动物奶油 · 当天现做，卖完就真的没有了。</p>
+      <div class="strip-item"><span class="strip-ic">🍬</span><span>低糖配方</span></div>
+      <div class="strip-item"><span class="strip-ic">🥛</span><span>动物奶油</span></div>
+      <div class="strip-item"><span class="strip-ic">🔥</span><span>当天现做</span></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap;">
+      <div>
+        <span class="eyebrow">今日热销</span>
+        <h2 class="h2" style="margin-top:12px;">出炉没几分钟，就被抱走了三只</h2>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#products"><span>查看全部 →</span></a>
+    </div>
+    <div class="grid-3" id="homeGrid"></div>
+  </section>
+
+  <section class="sec wrap" style="padding-top:6px;">
+    <div class="member-cta">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.7);">暖屿值会员</span>
+        <h2 class="h2" style="margin:14px 0 8px;">每来一次，暖屿值就多一枚</h2>
+        <p class="muted" style="font-size:13.5px;max-width:460px;">消费 1 元积 1 分，烘焙课签到 +20 分，生日月到店双倍。攒够了，可以去暖屿小铺换一只帆布袋。</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#member"><span>查看我的暖屿值</span></a>
+        <a class="btn btn-ghost" href="#booking"><span>预约烘焙课</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 视图：产品展示 ===== -->
+<main id="view-products" class="view">
+  <section class="wrap page-head">
+    <span class="eyebrow">产品展示</span>
+    <h1 class="h2" style="margin:14px 0 6px;">今天烤箱里的，都在这里</h1>
+    <p class="muted">所有出品当天现烤，售完即止。门店自提可享出炉 2 小时内最佳口感。</p>
+    <div class="filters" id="filters"></div>
+    <div class="toolbar">
+      <span class="count" id="pCount">共 0 款</span>
+      <div class="sort" id="sortBox">
+        <button data-sort="default" class="on">默认</button>
+        <button data-sort="price">价格升序</button>
+        <button data-sort="sales">销量</button>
+      </div>
+    </div>
+    <div class="grid-3" id="productGrid"></div>
+    <div class="empty" id="emptyBox" style="display:none;">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#A9663A" stroke-width="1.4"><ellipse cx="12" cy="16" rx="5.4" ry="4.6"/><ellipse cx="5.6" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.8" cy="6.6" rx="2.1" ry="2.7"/><ellipse cx="14.6" cy="6.6" rx="2.1" ry="2.7"/><ellipse cx="18.6" cy="10.4" rx="2.1" ry="2.6"/></svg>
+      <p>这一类今天没有出炉，换个分类看看吧</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 视图：产品详情 ===== -->
+<main id="view-detail" class="view">
+  <section class="wrap" id="detailBox"></section>
+</main>
+
+<!-- ===== 视图：烘焙预约 ===== -->
+<main id="view-booking" class="view">
+  <section class="wrap page-head">
+    <span class="eyebrow">烘焙预约</span>
+    <h1 class="h2" style="margin:14px 0 6px;">来烤箱边上，待一个下午</h1>
+    <p class="muted">每场 8 个位置，满员即止。预约成功后可在开始前 2 小时取消。</p>
+  </section>
+  <section class="wrap" style="padding-bottom:20px;">
+    <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:24px;" class="booking-layout">
+      <div class="card" style="padding:24px;">
+        <h3 class="h3" style="margin-bottom:16px;">填写预约信息</h3>
+        <div class="form-grid">
+          <div class="field"><label>预约人姓名</label><input id="bName" placeholder="怎么称呼你" /></div>
+          <div class="field"><label>手机号<span class="hint">（11 位）</span></label><input id="bPhone" placeholder="用于到店核销" maxlength="11" /></div>
+          <div class="field"><label>预约日期<span class="hint">（今天起 7 天内）</span></label><input type="date" id="bDate" /></div>
+          <div class="field"><label>人数</label>
+            <select id="bPeople"><option>1 人</option><option selected>2 人</option><option>3 人</option><option>4 人</option></select>
+          </div>
+          <div class="field"><label>课程类型</label>
+            <select id="bCourse"><option>猫爪曲奇课 · 90 分钟</option><option>小狗吐司课 · 120 分钟</option><option>亲子烘焙课 · 120 分钟</option></select>
+          </div>
+          <div class="field"><label>备注<span class="hint">（可选）</span></label><input id="bNote" placeholder="忌口、带宠物等" /></div>
+        </div>
+        <div style="margin:20px 0 10px;font-size:12.5px;font-weight:700;">选择时段</div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-primary" style="margin-top:22px;width:100%;height:46px;" onclick="submitBooking()"><span>提交预约</span></button>
+        <p style="font-size:11.5px;color:#A08B76;margin-top:10px;text-align:center;">名额由预约表按「日期 + 时段」实时汇总，满 8 人自动置灰</p>
+      </div>
+      <div>
+        <div class="card" style="padding:22px;margin-bottom:16px;">
+          <h3 class="h3" style="margin-bottom:12px;">这周在教什么</h3>
+          <div style="font-size:13px;line-height:2.1;color:var(--ink-2);">
+            <div>🍪 猫爪曲奇 · 挤花 + 双色面团</div>
+            <div>🍞 小狗吐司 · 手揉 + 造型</div>
+            <div>👩‍👧 亲子课 · 4 岁以上可参加</div>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <img src="assets/store.jpg" alt="店内" style="width:100%;height:170px;object-fit:cover;" />
+          <div style="padding:16px 18px;">
+            <b style="font-size:13.5px;">烘焙教室</b>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:4px;">门店二楼，靠窗三张长桌，可带宠物入内。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 视图：会员 · 暖屿值 ===== -->
+<main id="view-member" class="view">
+  <section class="wrap page-head">
+    <span class="eyebrow">会员 · 暖屿值</span>
+    <h1 class="h2" style="margin:14px 0 6px;">我的暖屿值</h1>
+    <p class="muted">当前为演示账号：小爪 · 演示会员</p>
+  </section>
+  <section class="wrap" style="padding-bottom:40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" class="member-layout">
+      <div>
+        <div class="member-card">
+          <div class="row">
+            <div>
+              <div style="font-size:12px;opacity:.8;letter-spacing:1px;">WARM ISLE MEMBER</div>
+              <div style="font-size:18px;font-weight:800;margin-top:4px;">小爪 <span style="font-size:11px;opacity:.85;font-weight:400;">· 奶油面团 · 小爪</span></div>
+            </div>
+            <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,246,236,.18);display:grid;place-items:center;">🌤</div>
+          </div>
+          <div style="margin-top:20px;position:relative;z-index:1;">
+            <div style="font-size:11.5px;opacity:.8;">可用暖屿值</div>
+            <div class="points-big" id="pointsBig">1280</div>
+          </div>
+          <div class="progress"><i id="levelBar" style="width:64%"></i></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;opacity:.85;margin-top:8px;position:relative;z-index:1;"><span>小爪</span><span>还差 720 点升级为「黄油面包 · 中爪」</span></div>
+        </div>
+
+        <div class="card" style="padding:20px;margin-top:16px;">
+          <h3 class="h3" style="margin-bottom:6px;">暖屿值规则</h3>
+          <p style="font-size:12.5px;color:var(--ink-2);line-height:2;">消费 1 元积 1 分 · 烘焙课签到 +20 分 · 生日月到店双倍暖屿值 · 暖屿值有效期 12 个月</p>
+        </div>
+
+        <div class="card" style="padding:20px;margin-top:16px;">
+          <h3 class="h3" style="margin-bottom:4px;">暖屿值明细</h3>
+          <div id="ledger"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="padding:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 class="h3">暖屿小铺</h3>
+            <span style="font-size:11.5px;color:var(--ink-2);">暖屿值兑换</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="rewards"></div>
+        </div>
+
+        <div class="card" style="padding:22px;margin-top:16px;">
+          <h3 class="h3" style="margin-bottom:10px;">本月会员福利</h3>
+          <div style="font-size:12.5px;color:var(--ink-2);line-height:2.2;">
+            <div>🎂 生日月到店消费双倍暖屿值（本月有效）</div>
+            <div>📅 每周三会员日，全场面包 9 折</div>
+            <div>🐾 带宠物到店，免费领取宠物水碗与烘干小零食</div>
+          </div>
+          <div style="margin-top:12px;padding:10px 12px;background:#FDF6EC;border-radius:12px;font-size:11.5px;color:#B4813A;">有 120 暖屿值将在 12-31 到期，记得来换一只可颂。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 视图：门店介绍 ===== -->
+<main id="view-store" class="view">
+  <section class="wrap page-head">
+    <span class="eyebrow">门店介绍</span>
+    <h1 class="h2" style="margin:14px 0 6px;">一间允许狗子进门的烘焙店</h1>
+    <p class="muted">木桌、暖灯、烤箱的风声。可以带宠物来，也可以只是一个人坐一下午。</p>
+  </section>
+  <section class="wrap" style="padding-bottom:40px;">
+    <div class="store-hero"><img src="assets/store.jpg" alt="门店内景" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;" class="store-layout">
+      <div class="info-list">
+        <div class="info-row"><b>地址</b><span>郑东新区 · 平安大道 128 号 1F-03（近地铁 1 号线农业南路站 C 口，步行 320 米）</span></div>
+        <div class="info-row"><b>营业</b><span>周二至周日 09:00 – 20:00（周一闭店备料）</span></div>
+        <div class="info-row"><b>电话</b><span>0371-8888 6666</span></div>
+        <div class="info-row"><b>宠物</b><span>可带宠物入内，店内备有水碗与牵引挂钩</span></div>
+        <div class="info-row"><b>交通</b><span>地铁 1 号线农业南路站 C 口；停车位于 B2 层，消费满 58 元免 2 小时</span></div>
+      </div>
+      <div class="wall">
+        <div><img src="assets/paw-hero.jpg" alt="今日出炉" /></div>
+        <div><img src="assets/croissant.jpg" alt="可颂" /></div>
+        <div><img src="assets/giftbox.jpg" alt="礼盒" /></div>
+      </div>
+    </div>
+    <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="#booking"><span>预约到店 / 烘焙课</span></a>
+      <a class="btn btn-ghost" href="#products"><span>先看看今日出炉</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 视图：后台 ===== -->
+<main id="view-admin" class="view">
+  <section class="wrap page-head">
+    <span class="eyebrow">后台管理 · 演示</span>
+    <h1 class="h2" style="margin:14px 0 6px;">商品 / 订单 / 预约 / 会员</h1>
+    <p class="muted">管理员可改全部；店员仅可查看订单、预约并核销。此处为静态演示数据。</p>
+    <div class="admin-tabs" id="adminTabs">
+      <button class="chip on" data-tab="goods">商品管理</button>
+      <button class="chip" data-tab="orders">订单管理</button>
+      <button class="chip" data-tab="books">预约管理</button>
+      <button class="chip" data-tab="users">会员管理</button>
+    </div>
+    <div style="overflow-x:auto;" id="adminBody"></div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home">
+          <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4.1" fill="#A9663A"/><path d="M2.6 15.6c3-2.5 6.1-2.5 9.4 0s6.4 2.5 9.4 0" stroke="#A9663A" stroke-width="2" stroke-linecap="round"/><path d="M2.6 20c3-2.5 6.1-2.5 9.4 0s6.4 2.5 9.4 0" stroke="#A9663A" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg></span>
+          <span class="logo-txt"><b>暖屿烘焙</b><i>WARM ISLE</i></span>
+        </a>
+        <p style="margin-top:12px;max-width:260px;">低糖配方 · 动物奶油 · 当天现做。一间允许宠物进门的烘焙店。</p>
+      </div>
+      <div><h4>逛一逛</h4><a href="#products">产品展示</a><a href="#booking">烘焙预约</a><a href="#member">暖屿值</a></div>
+      <div><h4>门店</h4><p>郑东新区平安大道 128 号</p><p>周二至周日 09:00 – 20:00</p><p>0371-8888 6666</p></div>
+      <div><h4>关注</h4><a href="#store">小红书</a><a href="#store">微信视频号</a><a href="#store">门店地图</a></div>
+    </div>
+    <div class="copy"><span>© 2026 暖屿烘焙 WARM ISLE</span><span>本页为课程作业交互预览 · 数据为演示示例</span></div>
+  </div>
+</footer>
+
+<!-- ===== 购物车 ===== -->
+<div class="mask" id="mask" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div><b style="font-size:15px;">我的点心篮</b><span style="font-size:11.5px;color:var(--ink-2);margin-left:8px;" id="cartCount">共 0 件</span></div>
+    <button onclick="closeCart()" style="width:32px;height:32px;border-radius:50%;background:#F5EDE3;">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="ship" id="shipTip">再买 ¥58.00 免自提打包费</div>
+    <div class="sum"><span style="font-size:13px;color:var(--ink-2);">合计</span><b id="cartTotal">¥0.00</b></div>
+    <button class="btn btn-primary" style="width:100%;height:46px;" onclick="submitOrder()"><span>提交订单 · 到店自提</span></button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+/* ================= 数据（演示用，真实项目来自 Supabase） ================= */
+const PRODUCTS = [
+  {id:1,name:"猫爪曲奇",price:18,cat:["cookie","pet"],img:"assets/paw-hero.jpg",desc:"低糖奶香面团，掌心压出四个小肉垫，烤到边缘微焦。",sales:326,tag:"本周人气 No.1",stock:24,unit:"6 枚 / 袋"},
+  {id:2,name:"黄油可颂",price:22,cat:["bread"],img:"assets/croissant.jpg",desc:"32 层折叠，动物黄油，出炉 2 小时内最好吃。",sales:268,tag:"出炉 08:00",stock:12,unit:"1 个 / 85g"},
+  {id:3,name:"小狗吐司",price:26,cat:["bread","pet"],img:"assets/toast.jpg",desc:"生吐司配方，加了一点点蜂蜜，撕着吃最软。",sales:214,tag:"招牌",stock:8,unit:"半条 / 220g"},
+  {id:4,name:"焦糖肉桂卷",price:20,cat:["bread"],img:"assets/cinnamon.jpg",desc:"肉桂糖霜卷，卷心是融化的焦糖，甜得很有分寸。",sales:156,tag:"",stock:0,unit:"1 个 / 90g"},
+  {id:5,name:"开心果猫爪（罐装）",price:38,cat:["cookie"],img:"assets/cookies-pile.jpg",desc:"一罐 12 枚，可可与奶香双色，适合分享。",sales:132,tag:"分享装",stock:15,unit:"12 枚 / 罐"},
+  {id:6,name:"暖屿曲奇礼盒",price:68,cat:["cookie","gift"],img:"assets/giftbox.jpg",desc:"四格分装，附手写卡片，送礼不会出错。",sales:88,tag:"礼盒",stock:6,unit:"24 枚 / 盒"}
+];
+const CATS = [{k:"all",n:"全部"},{k:"bread",n:"面包"},{k:"cookie",n:"曲奇饼干"},{k:"gift",n:"礼盒"},{k:"pet",n:"宠物友好"}];
+const REWARDS = [
+  {id:"r1",name:"猫爪贴纸一套",cost:100,stock:99,img:"assets/paw-hero.jpg"},
+  {id:"r2",name:"黄油可颂一只",cost:300,stock:5,img:"assets/croissant.jpg"},
+  {id:"r3",name:"暖屿帆布袋",cost:800,stock:3,img:"assets/giftbox.jpg"}
+];
+const LEDGER = [
+  {t:"12-16 14:22",m:"到店消费 · 订单 P20261216003",v:"+68"},
+  {t:"12-14 10:05",m:"烘焙课签到 · 猫爪曲奇课",v:"+20"},
+  {t:"12-11 16:40",m:"兑换 · 猫爪贴纸一套",v:"-100"},
+  {t:"12-08 11:12",m:"到店消费 · 订单 P20261208011",v:"+42"},
+  {t:"12-01 09:30",m:"生日月双倍 · 到店消费",v:"+96"}
+];
+const ADMIN = {
+  goods:[
+    ["猫爪曲奇","曲奇饼干","¥18.00","24","上架"],
+    ["黄油可颂","面包","¥22.00","12","上架"],
+    ["小狗吐司","面包","¥26.00","8","上架"],
+    ["焦糖肉桂卷","面包","¥20.00","0","售罄"],
+    ["开心果猫爪（罐装）","曲奇饼干","¥38.00","15","上架"],
+    ["暖屿曲奇礼盒","礼盒","¥68.00","6","上架"]
+  ],
+  orders:[
+    ["P20261217008","小爪","¥68.00","待自提"],
+    ["P20261217007","阿柚","¥44.00","已完成"],
+    ["P20261217006","林间","¥26.00","已完成"],
+    ["P20261216003","小爪","¥68.00","已完成"],
+    ["P20261216002","周一","¥18.00","已取消"]
+  ],
+  books:[
+    ["B2026121801","12-18","14:00","猫爪曲奇课","2 人","已确认"],
+    ["B2026121802","12-18","14:00","小狗吐司课","3 人","已确认"],
+    ["B2026121901","12-19","10:00","亲子烘焙课","4 人","待确认"],
+    ["B2026121902","12-19","16:00","猫爪曲奇课","1 人","已取消"]
+  ],
+  users:[
+    ["小爪","奶油面团 · 小爪","1280","2026-03-12","正常"],
+    ["阿柚","黄油面包 · 中爪","2460","2025-11-04","正常"],
+    ["林间","小爪","320","2026-09-21","正常"],
+    ["周一","小爪","80","2026-12-02","冻结"]
+  ]
+};
+const ADMIN_HEAD = {
+  goods:["商品名称","分类","售价","库存","状态","操作"],
+  orders:["订单号","会员","金额","状态","操作"],
+  books:["预约号","日期","时段","课程","人数","状态","操作"],
+  users:["昵称","等级","暖屿值","加入时间","状态"]
+};
+const ADMIN_STATUS = {
+  "上架":"st-ok","已完成":"st-ok","已确认":"st-ok","正常":"st-ok",
+  "待自提":"st-wait","待确认":"st-wait",
+  "售罄":"st-off","已取消":"st-off","冻结":"st-off"
+};
+
+/* ================= 状态 ================= */
+let state = {cat:"all", sort:"default", tab:"goods", points:1280};
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem("pawcart")||"{}"); }catch(e){ cart = {}; }
+
+const $ = s=>document.querySelector(s);
+const money = n=>"¥"+Number(n).toFixed(2);
+const findP = id=>PRODUCTS.find(p=>p.id===Number(id));
+
+/* ================= 路由 ================= */
+function route(){
+  const h = (location.hash||"#home").slice(1);
+  const [view, param] = h.split("/");
+  const views = ["home","products","booking","member","store","admin","detail"];
+  let target = views.includes(view)? view : "home";
+  if(view==="product"){ target="detail"; }
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  const el = document.getElementById("view-"+target);
+  if(el) el.classList.add("on");
+  document.querySelectorAll("[data-nav]").forEach(a=>{
+    a.classList.toggle("on", a.dataset.nav===target || (target==="detail"&&a.dataset.nav==="products"));
+  });
+  document.getElementById("menu").classList.remove("open");
+  if(target==="detail"){ renderDetail(param||1); }
+  if(target==="products"){ renderProducts(); }
+  if(target==="booking"){ initBooking(); }
+  if(target==="member"){ renderMember(); }
+  if(target==="admin"){ renderAdmin(); }
+  if(target==="home"){ renderHome(); }
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ================= 卡片渲染 ================= */
+function cardHTML(p){
+  const out = p.stock<=0;
+  const tag = p.tag? `<span class="p-tag">${p.tag}</span>`:"";
+  return `<article class="p-card${out?" soldout":""}">
+    <a class="p-thumb" href="#product/${p.id}">
+      <img src="${p.img}" alt="${p.name}" />${tag}
+    </a>
+    <div class="p-body">
+      <div class="p-name"><a href="#product/${p.id}"><b>${p.name}</b></a><span class="price">${money(p.price)}</span></div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="p-foot">
+        <span class="p-meta">${out?"今日已售完":p.unit+" · 剩 "+p.stock}</span>
+        <button class="add" ${out?"disabled":""} onclick="addToCart(${p.id})">${out?"售罄":"加入点心篮"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderHome(){
+  $("#homeGrid").innerHTML = PRODUCTS.slice(0,3).map(cardHTML).join("");
+}
+
+function renderProducts(){
+  $("#filters").innerHTML = CATS.map(c=>`<button class="chip${state.cat===c.k?" on":""}" onclick="setCat('${c.k}')">${c.n}</button>`).join("");
+  let list = PRODUCTS.filter(p=>state.cat==="all"||p.cat.includes(state.cat));
+  if(state.sort==="price") list = [...list].sort((a,b)=>a.price-b.price);
+  if(state.sort==="sales") list = [...list].sort((a,b)=>b.sales-a.sales);
+  $("#pCount").textContent = "共 "+list.length+" 款";
+  $("#productGrid").innerHTML = list.map(cardHTML).join("");
+  $("#emptyBox").style.display = list.length? "none":"block";
+  document.querySelectorAll("#sortBox button").forEach(b=>b.classList.toggle("on", b.dataset.sort===state.sort));
+}
+function setCat(k){ state.cat=k; renderProducts(); }
+document.querySelectorAll("#sortBox button").forEach(b=>b.onclick=()=>{ state.sort=b.dataset.sort; renderProducts(); });
+
+/* ================= 详情 ================= */
+function renderDetail(id){
+  const p = findP(id) || PRODUCTS[0];
+  const out = p.stock<=0;
+  dqty = 1;
+  $("#detailBox").innerHTML = `
+  <div style="padding:16px 0 0;font-size:12px;color:#A08B76;"><a href="#home">首页</a> / <a href="#products">产品展示</a> / <span>${p.name}</span></div>
+  <div class="detail">
+    <div>
+      <div class="detail-img"><img src="${p.img}" alt="${p.name}" /></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;opacity:.9;">
+        <div style="border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#F7E8D2;"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover;transform:scale(1.6);" alt="细节" /></div>
+        <div style="border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#F7E8D2;"><img src="assets/store.jpg" style="width:100%;height:100%;object-fit:cover;" alt="店内" /></div>
+        <div style="border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#F7E8D2;"><img src="assets/giftbox.jpg" style="width:100%;height:100%;object-fit:cover;" alt="包装" /></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">${p.tag||"今日出炉"}</span>
+      <h1 style="margin-top:14px;">${p.name}</h1>
+      <p class="muted" style="font-size:13.5px;">${p.desc}</p>
+      <div class="price" style="font-size:26px;margin-top:14px;">${money(p.price)} <span style="font-size:12px;color:#A08B76;font-weight:400;">/ ${p.unit}</span></div>
+      <div style="margin-top:16px;font-size:12.5px;font-weight:700;">选择规格</div>
+      <div class="specs">
+        <button class="spec on">单只装<span style="color:#A08B76;font-weight:400;"> · ${money(p.price)}</span></button>
+        <button class="spec">礼盒 6 只<span style="color:#A08B76;font-weight:400;"> · ${money(p.price*5.2)}</span></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
+        <div class="qty">
+          <button onclick="detailQty(-1)">−</button><span id="dq">1</span><button onclick="detailQty(1)">+</button>
+        </div>
+        <button class="btn btn-primary" style="height:44px;padding:0 26px;" ${out?"disabled":""} onclick="addToCart(${p.id}, +document.getElementById('dq').textContent)">${out?"今日售罄":"加入点心篮"}</button>
+      </div>
+      <div class="ing">
+        <div><b>配料</b> · 低筋面粉、动物黄油、细砂糖、鸡蛋、可可粉（低糖配方）</div>
+        <div style="margin-top:6px;"><b>保质期</b> · 常温 7 天 / 冷藏 10 天</div>
+        <div style="margin-top:6px;"><b>出炉时间</b> · 每日 08:00 / 14:00 两批，售完即止</div>
+        <div style="margin-top:6px;"><b>宠物友好</b> · 无糖无盐版本可少量喂食，请咨询店员</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:36px;">
+    <h3 class="h3" style="margin-bottom:16px;">同款推荐</h3>
+    <div class="grid-3">${PRODUCTS.filter(x=>x.id!==p.id).slice(0,3).map(cardHTML).join("")}</div>
+  </div>`;
+  document.querySelectorAll("#detailBox .spec").forEach(s=>s.onclick=()=>{
+    document.querySelectorAll("#detailBox .spec").forEach(x=>x.classList.remove("on"));
+    s.classList.add("on");
+  });
+}
+let dqty = 1;
+function detailQty(d){
+  dqty = Math.max(1, dqty+d);
+  document.getElementById("dq").textContent = dqty;
+}
+
+/* ================= 购物车 ================= */
+function addToCart(id, qty){
+  const n = qty||1;
+  cart[id] = (cart[id]||0) + n;
+  saveCart(); openCart(); toast("已放进点心篮");
+}
+function saveCart(){
+  localStorage.setItem("pawcart", JSON.stringify(cart));
+  const totalQty = Object.values(cart).reduce((a,b)=>a+b,0);
+  const badge = $("#cartBadge");
+  badge.textContent = totalQty;
+  badge.classList.toggle("hide", totalQty===0);
+}
+function openCart(){ renderCart(); $("#mask").classList.add("on"); $("#drawer").classList.add("on"); }
+function closeCart(){ $("#mask").classList.remove("on"); $("#drawer").classList.remove("on"); }
+function changeQty(id,d){
+  cart[id] = (cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  saveCart(); renderCart();
+}
+function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+function cartSum(){
+  let s=0; for(const id in cart){ const p=findP(id); if(p) s+=p.price*cart[id]; } return s;
+}
+function renderCart(){
+  const ids = Object.keys(cart);
+  $("#cartCount").textContent = "共 "+ids.reduce((a,i)=>a+cart[i],0)+" 件";
+  if(!ids.length){
+    $("#cartBody").innerHTML = `<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A9663A" stroke-width="1.4"><ellipse cx="12" cy="16" rx="5.4" ry="4.6"/><ellipse cx="5.6" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.8" cy="6.6" rx="2.1" ry="2.7"/><ellipse cx="14.6" cy="6.6" rx="2.1" ry="2.7"/><ellipse cx="18.6" cy="10.4" rx="2.1" ry="2.6"/></svg><p style="font-size:13px;">点心篮还是空的</p></div>`;
+  } else {
+    $("#cartBody").innerHTML = ids.map(id=>{
+      const p=findP(id); if(!p) return "";
+      return `<div class="ci">
+        <img src="${p.img}" alt="${p.name}" />
+        <div class="info">
+          <b>${p.name}</b>
+          <div class="p">${money(p.price)}</div>
+          <div class="ops">
+            <div class="mini-qty"><button onclick="changeQty(${id},-1)">−</button><span>${cart[id]}</span><button onclick="changeQty(${id},1)">+</button></div>
+            <button class="del" onclick="removeItem(${id})">移除</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  const s = cartSum();
+  $("#cartTotal").textContent = money(s);
+  const gap = 58 - s;
+  $("#shipTip").textContent = gap>0 ? `再买 ${money(gap)} 免自提打包费` : (s>0?"已满足免自提打包费":"");
+}
+function submitOrder(){
+  if(!Object.keys(cart).length){ toast("点心篮是空的"); return; }
+  const no = "P20261217" + String(Math.floor(Math.random()*900+100));
+  // 演示：真实项目走 rpc('create_order')，事务内扣库存
+  Object.keys(cart).forEach(id=>{ const p=findP(id); if(p) p.stock=Math.max(0,p.stock-cart[id]); });
+  cart = {}; saveCart(); renderCart(); closeCart();
+  toast("下单成功 "+no+"，请到店自提");
+  if(document.getElementById("view-products").classList.contains("on")) renderProducts();
+  if(document.getElementById("view-home").classList.contains("on")) renderHome();
+}
+
+/* ================= 预约 ================= */
+const SLOT_DEFS = ["10:00","14:00","16:00","19:00"];
+const BOOKED = {"10:00":3, "14:00":8, "16:00":5, "19:00":2};
+let curSlot = "10:00", curDate = "";
+function fmtDate(d){ return d.toISOString().slice(0,10); }
+function initBooking(){
+  const today = new Date();
+  const max = new Date(); max.setDate(today.getDate()+6);
+  const inp = $("#bDate");
+  inp.min = fmtDate(today); inp.max = fmtDate(max);
+  if(!inp.value) inp.value = fmtDate(today);
+  curDate = inp.value;
+  const booked = (curDate===fmtDate(today)) ? BOOKED : {"10:00":2,"14:00":6,"16:00":1,"19:00":7};
+  $("#slots").innerHTML = SLOT_DEFS.map(s=>{
+    const left = 8 - (booked[s]||0);
+    const off = left<=0;
+    return `<button class="slot${off?" off":(s===curSlot?" on":"")}" ${off?"disabled":""} onclick="pickSlot('${s}')">
+      <b>${s}</b><i>${off?"已满员":"剩 "+left+" 位"}</i></button>`;
+  }).join("");
+  inp.onchange = ()=>{ curDate=inp.value; curSlot=null; $("#bDate").value=curDate; initBooking(); };
+}
+function pickSlot(s){ curSlot=s; document.querySelectorAll("#slots .slot").forEach(b=>b.classList.toggle("on", b.querySelector("b").textContent===s)); }
+function submitBooking(){
+  const name = $("#bName").value.trim();
+  const phone = $("#bPhone").value.trim();
+  if(!name){ toast("请填写预约人姓名"); return; }
+  if(!/^1\d{10}$/.test(phone)){ toast("手机号格式不对，请填 11 位"); return; }
+  if(!curSlot){ toast("该日期已无可约时段，请换一天"); return; }
+  const no = "B" + curDate.replace(/-/g,"") + String(Math.floor(Math.random()*90+10));
+  toast("预约成功 "+no+" · "+curDate+" "+curSlot);
+}
+
+/* ================= 会员 ================= */
+function renderMember(){
+  $("#pointsBig").textContent = state.points;
+  $("#levelBar").style.width = Math.min(100, state.points/2000*100) + "%";
+  $("#ledger").innerHTML = LEDGER.map(l=>`<div class="ledger-row"><span><span style="color:#A08B76;font-size:12px;">${l.t}</span><br />${l.m}</span><b class="${l.v.startsWith('+')?'plus':'minus'}">${l.v}</b></div>`).join("");
+  $("#rewards").innerHTML = REWARDS.map(r=>{
+    const can = state.points>=r.cost && r.stock>0;
+    const tip = r.stock<=0 ? "已兑完" : (state.points>=r.cost ? "兑换" : "还差 "+(r.cost-state.points)+" 点");
+    return `<div class="redeem">
+      <div class="thumb"><img src="${r.img}" alt="${r.name}" /></div>
+      <div style="flex:1;min-width:0;">
+        <b style="font-size:13px;">${r.name}</b>
+        <div style="font-size:12px;color:var(--brand);font-weight:800;">${r.cost} 暖屿值</div>
+        <div style="font-size:11px;color:#A08B76;">库存 ${r.stock} 份</div>
+      </div>
+      <button class="btn btn-sm ${can?"btn-primary":"btn-ghost"}" style="${can?"":"opacity:.55;border-color:#D9C4B2;color:#B3A396;"}" ${can?"":"disabled"} onclick="redeem('${r.id}')">${tip}</button>
+    </div>`;
+  }).join("");
+}
+function redeem(id){
+  const r = REWARDS.find(x=>x.id===id); if(!r) return;
+  if(state.points < r.cost){ toast("暖屿值不足，还差 "+(r.cost-state.points)+" 点"); return; }
+  state.points -= r.cost; r.stock--;
+  LEDGER.unshift({t:"刚刚",m:"兑换 · "+r.name,v:"-"+r.cost});
+  toast("兑换成功，到店凭会员码领取");
+  renderMember();
+}
+
+/* ================= 后台 ================= */
+document.querySelectorAll("#adminTabs button").forEach(b=>b.onclick=()=>{
+  state.tab=b.dataset.tab;
+  document.querySelectorAll("#adminTabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===state.tab));
+  renderAdmin();
+});
+function renderAdmin(){
+  const rows = ADMIN[state.tab], head = ADMIN_HEAD[state.tab];
+  const hasOp = head[head.length-1]==="操作";
+  let html = "<table class='tbl'><thead><tr>" + head.map(h=>`<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+  rows.forEach(r=>{
+    html += "<tr>";
+    r.forEach((c,i)=>{
+      const isStatus = (i===r.length-1);
+      if(isStatus) html += `<td><span class="st ${ADMIN_STATUS[c]||"st-off"}">${c}</span></td>`;
+      else html += `<td>${c}</td>`;
+    });
+    if(hasOp) html += `<td><button class="del" onclick="toast('演示环境：该操作需管理员权限')">编辑 · 核销</button></td>`;
+    html += "</tr>";
+  });
+  html += "</tbody></table>";
+  $("#adminBody").innerHTML = html;
+}
+
+/* ================= 工具 ================= */
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("on"), 2000);
+}
+/* ================= Supabase 同步（可选） ================= */
+const FALLBACK_IMG = ["assets/paw-hero.jpg","assets/croissant.jpg","assets/toast.jpg","assets/cinnamon.jpg","assets/cookies-pile.jpg","assets/giftbox.jpg"];
+
+async function loadSupabaseScript(){
+  return new Promise((resolve, reject)=>{
+    if(window.supabase) return resolve();
+    const sc = document.createElement("script");
+    sc.src = "https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+    sc.onload = resolve; sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+}
+
+async function syncFromSupabase(){
+  const cfg = window.WISLE_CONFIG || {};
+  if(!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return false;
+  try{
+    await loadSupabaseScript();
+    window.db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    const {data, error} = await window.db
+      .from("products")
+      .select("id,name,category,price,stock,unit,description,tag,sales,image_url")
+      .eq("is_active", true)
+      .order("sort_no", {ascending:true});
+    if(error || !data || !data.length) return false;
+
+    PRODUCTS.length = 0;
+    data.forEach((row, i)=>{
+      PRODUCTS.push({
+        id: row.id, name: row.name, price: Number(row.price),
+        cat: [row.category], img: row.image_url || FALLBACK_IMG[i % FALLBACK_IMG.length],
+        desc: row.description || "", sales: row.sales || 0,
+        tag: row.tag || "", stock: row.stock, unit: row.unit || ""
+      });
+    });
+    console.log("[暖屿] 已从 Supabase 读取 " + PRODUCTS.length + " 个商品");
+    return true;
+  }catch(e){
+    console.warn("[暖屿] Supabase 读取失败，使用演示数据：", e);
+    return false;
+  }
+}
+
+async function boot(){
+  saveCart();
+  await syncFromSupabase();
+  route();
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>

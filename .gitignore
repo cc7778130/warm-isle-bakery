@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+.vercel/
+.DS_Store
+
+# 环境变量（本项目把 anon key 放在 config.js，若改用 .env 请勿提交）
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+*.log
+*.zip
