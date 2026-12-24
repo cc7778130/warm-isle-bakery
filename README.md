@@ -2,7 +2,9 @@
 
 《低代码开发》课程期末作业的项目站点：宠物友好烘焙品牌的响应式交互站点，前端纯静态（单文件 HTML + 原生 JS），数据层接入 **Supabase**，通过 **GitHub** 管理版本、**Vercel** 自动部署。
 
-在线预览：[上线后把 Vercel 域名填这里]
+在线预览：https://warm-isle-bakery.vercel.app （本次部署地址 https://warm-isle-bakery-hyivo1w07-cc7778130.vercel.app ）
+代码仓库：https://github.com/cc7778130/warm-isle-bakery
+数据库：Supabase 项目 `task-manager`（https://mdxikgbbkhwcoweztipc.supabase.co ，region: ap-southeast-1）
 
 ## 一、这是什么
 
